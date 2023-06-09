@@ -11,7 +11,13 @@ by default Angular will create an application in Projects folder.If you don't wa
 
 If you want to generate an application or libraray in custom folder. Then make "newProjectRoot": "Foldername". so it will generate an app in folder level.
 
-![image](https://github.com/Tejahome/TejaWebPratice/assets/37201530/13098502-a5db-4d28-bbdd-100c74b274b4)
+![image](https://github.com/Tejahome/TejaWebPratice/assets/37201530/13098502-a5db-4d28-bbdd-100c74b274b4).
+
+
+After Created an applciation in workspace an Angular will create an entry in Angular.json file. New application will added under "Proejcts" section with the applciation name.
+![image](https://github.com/Tejahome/TejaWebPratice/assets/37201530/7b9840ed-bb9a-4bc8-ae88-cde92baf3cd4)
+
+
 
 
 
