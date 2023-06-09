@@ -1,5 +1,5 @@
 ### Create Work Space in Angular. Use Below Command.
-Ng new RepoName --createApplication=false
+Ng new RepoName --createApplication=false.
 ex: Ng new TejaWeb --createApplication=false.
 
 ### Create a Application in Angular workspace.
