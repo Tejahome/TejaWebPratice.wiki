@@ -29,6 +29,20 @@ So it creates a new library in Libraries folder with Teja-controls name. Once ne
 ![image](https://github.com/Tejahome/TejaWebPratice/assets/37201530/1a3f0fa0-b4a2-41f5-a50d-37860b2e22a1)
 
 
+## ng-package.json
+when you create library, one file will be generated with ng-package.json.
+The file contains the configuration for [ng-packagr](https://github.com/ng-packagr/ng-packagr). It specifies the path of the build output and the entry file which points to public-api.ts
+
+![image](https://github.com/Tejahome/TejaWebPratice/assets/37201530/ae10efd9-7c68-4a0e-9d98-7b1bb01793a5)
+
+
+## Public API
+The file contains the public API of the library. It exports all members that should be available to the outside world. That's the Angular component and service inside the src/lib/ folder.
+
+
+
+
+
 
 
 
