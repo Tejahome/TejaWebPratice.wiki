@@ -1,3 +1,4 @@
+```
 #Global custom date format
 
 import { YearMonthFormatDirective } from './directives/year-month-format.directive';
@@ -43,10 +44,13 @@ export const FORMAT = {
 })
 export class AppModule { }
 
+```
+
+
 ### Many custom date formats
 ### Finally to create many custom date formats we can create custom directives. These directives can be applied to datepickers that we want to format in the directive specific way. So let’s do that:
 
-
+```
 # 1) Create a directive for one date format
 
 import { MAT_DATE_FORMATS } from '@angular/material/core';
@@ -71,7 +75,8 @@ export const FORMAT = {
 export class DateFormatDirective {
 }
 
-
+```
+```
 2)Create an another directive for another date format
 
 
@@ -96,8 +101,8 @@ export const FORMAT = {
 })
 export class YearMonthFormatDirective {
 }
-
-
+```
+```
 <form [formGroup]="form">
   <mat-form-field appYearMonthFormat>
     <mat-label>Month and Year</mat-label>
@@ -120,7 +125,8 @@ export class YearMonthFormatDirective {
     <mat-datepicker #dp3 startView="multi-year"></mat-datepicker>
   </mat-form-field>
 </form>
-
+```
+```
 ### IN typescript file
 import { Component } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
@@ -152,7 +158,8 @@ export class AppComponent {
     datepicker.close();
   }
 }
-
+```
+```
 make sure that these directives should we mentioned in the Declations secion of the module.
 
 
@@ -162,3 +169,4 @@ make sure that these directives should we mentioned in the Declations secion of 
    **** DateFormatDirective,****
     ****YearMonthFormatDirective****
   ],
+```
