@@ -16,3 +16,9 @@ constructor(private logger:LoggerService)
 
 
 ```
+
+In order to inject a service inside another service we need to follow 3 steps.
+
+1) Tell the angular how to inject . we use constructor . ex: constructor(private logger: LoggerServcie)
+2) we need to use @Injectable()
+3) we need to provide that service at root level. Providers:[LoggerService]
