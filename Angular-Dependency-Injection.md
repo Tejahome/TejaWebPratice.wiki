@@ -226,3 +226,50 @@ deps: ['USE_FAKE', LoggerService]
 
 ![image](https://github.com/Tejahome/TejaWebPratice/assets/37201530/0761a3f6-57b8-4243-aa87-a9adf98f0735)
 
+```
+// logger-factory.service.ts
+import { HttpClient } from '@angular/common/http';
+import { HttpLoggerService } from './http-logger.service';
+import { LoggerService } from './logger.service';
+
+export function LoggerFactoryService(
+  httpClient: HttpClient,
+  environment: any
+) {
+
+  if(
+    environment['production']
+  ){
+    return new HttpLoggerService(
+      httpClient
+    );
+  } else {
+    return new LoggerService();
+  }
+
+}
+
+@NgModule({
+  declarations: [
+    AppComponent
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    HttpClientModule
+  ],
+  providers: [
+    { provide: 'ENVIRONMENT', useValue: environment },
+    {
+      provide:LoggerService,
+      useFactory: LoggerFactoryService,
+      deps: [
+        HttpClient,
+        'ENVIRONMENT'
+      ]
+    }
+  ],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+```
