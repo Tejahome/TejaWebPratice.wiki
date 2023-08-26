@@ -156,3 +156,73 @@ export class MyUserProfileComponent {
 })
 export class AppModule { }
 ```
+
+
+```
+const APP_CONFIG =  Object.freeze({
+  serviceURL: 'www.serviceUrl.comapi',
+  IsDevleomentMode: true
+})
+
+ providers: [
+    { provide: 'APP_CONFIG', useValue: APP_CONFIG }
+  ]
+
+export class AppComponent {  
+constructor(
+    @Inject('APP_CONFIG') public appConfig: any
+  ) {}
+}
+
+You can also provide a function
+
+providers: [
+    {
+      provide: 'FUNC',
+      useValue: () => {
+        return 'hello';
+      }
+    }
+  ]
+
+export class AppComponent {
+  constructor(
+    @Inject('FUNC') public someFunc: any
+  ) {
+    console.log(someFunc());
+  }
+
+
+```
+
+###useFactory
+
+providers: [
+    { provide: LoggerService, useClass: LoggerService },
+ 
+    { provide: 'USE_FAKE', useValue: true },
+ 
+    {
+      provide: ProductService,
+      useFactory: (USE_FAKE, LoggerService) =>
+        USE_FAKE ? new FakeProductService() : new ProductService(LoggerService),
+      deps: ['USE_FAKE', LoggerService]
+    }
+  ]
+
+We need to pass all the dependency of the as the argument to the factory function. The injector uses the deps array (third argument) to resolve the dependencies and inject them.
+
+
+useFactory: (USE_FAKE, LoggerService)
+
+inside the factory function, we either return FakeProductService or ProductService depending on the value of USE_FAKE
+
+=>
+   USE_FAKE ? new FakeProductService() : new ProductService(LoggerService)
+
+In the last option, we need to tell the Injector how to inject the dependencies of the Factory function itself. Note that order must be the same as that of the factory function argument.
+
+deps: ['USE_FAKE', LoggerService]
+
+![image](https://github.com/Tejahome/TejaWebPratice/assets/37201530/0761a3f6-57b8-4243-aa87-a9adf98f0735)
+
